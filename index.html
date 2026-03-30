@@ -1,0 +1,638 @@
+
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proposta Comercial — Quadrify</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --surface:#ffffff;
+      --border:#e9e7ff;
+      --text:#0f172a;
+      --muted:#64748b;
+
+      --p50:#f5f3ff;
+      --p100:#ede9fe;
+      --p600:#6d28d9;
+      --p700:#5b21b6;
+
+      --shadow: 0 18px 60px rgba(15, 23, 42, .08);
+      --shadow-soft: 0 8px 30px rgba(15, 23, 42, .06);
+
+      --r-xl: 22px;
+      --r-lg: 16px;
+
+      --container: 1120px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--p50), #fff 34%);
+    }
+    a{ color:inherit; text-decoration:none; }
+    .container{ width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.72);
+      border-bottom: 1px solid rgba(233,231,255,.8);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0; gap: 16px;
+    }
+    .brand{ display:flex; align-items:center; gap: 12px; min-width: 240px; }
+    .logo{
+      width: 38px; height: 38px; border-radius: 14px;
+      background: radial-gradient(120% 120% at 20% 20%, #a78bfa 0%, #7c3aed 55%, #5b21b6 100%);
+      box-shadow: 0 14px 30px rgba(124, 58, 237, .22);
+      display:grid; place-items:center; overflow:hidden;
+    }
+    .logo img{ width: 26px; height: 26px; object-fit: contain; }
+    .name{ display:flex; flex-direction:column; line-height: 1.1; }
+    .name strong{ font-weight: 900; letter-spacing:-0.02em; }
+    .name span{ font-size: 12px; color: var(--muted); }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.9);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 8px 18px rgba(15,23,42,.04);
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 22px rgba(15,23,42,.06); }
+    .btn-primary{
+      border: none;
+      background: linear-gradient(90deg, var(--p600), #ff6a00);
+      color: white;
+      box-shadow: 0 18px 38px rgba(109,40,217,.20);
+    }
+    .btn-wa{
+      border: none;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: white;
+      box-shadow: 0 18px 38px rgba(34,197,94,.18);
+    }
+    .top-actions{ display:flex; align-items:center; gap: 10px; }
+
+    .hero{ padding: 34px 0 10px; }
+    .hero-grid{ display:grid; grid-template-columns: 1.25fr .75fr; gap: 18px; align-items: start; }
+
+    h1{ margin: 0; font-size: 38px; letter-spacing: -0.04em; }
+    .accent{
+      background: linear-gradient(90deg, #5b21b6, #7c3aed 45%, #ff6a00);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subline{
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 650;
+      line-height: 1.45;
+    }
+    .meta{ display:flex; flex-wrap:wrap; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 13px; align-items:center; }
+    .pill{ display:inline-flex; align-items:center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); background: rgba(255,255,255,.85); border-radius: 999px; }
+
+    .small-note{ color: var(--muted); font-size: 14px; line-height: 1.55; margin: 12px 0 0; max-width: 90ch; }
+
+    .price-card{
+      border-radius: 22px;
+      background: linear-gradient(90deg, #5b21b6, #7c3aed 45%, #ff6a00);
+      color: #fff;
+      padding: 18px 18px 16px;
+      box-shadow: 0 24px 60px rgba(91,33,182,.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card:after{
+      content:"";
+      position:absolute;
+      inset:-60px -60px auto auto;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), rgba(255,255,255,0) 58%);
+      transform: rotate(25deg);
+    }
+    .price-card .label{ font-weight: 900; font-size: 12px; opacity:.92; letter-spacing:.02em; text-transform: uppercase; }
+    .price-card .value{ margin-top: 6px; font-size: 34px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.08; }
+    .price-card .sub{ margin-top: 8px; font-size: 13px; opacity:.95; line-height: 1.45; }
+    .price-card .sub strong{ color:#fff; }
+
+    .section{ padding: 18px 0 0; }
+    .card{
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(15,23,42,.05);
+    }
+    .summary{ padding: 18px; }
+
+    .summary-head{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 16px;
+      border-bottom: 1px solid rgba(233,231,255,.7);
+      padding-bottom: 14px; margin-bottom: 14px;
+    }
+    .kicker{
+      font-size: 12px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #5b21b6;
+    }
+    .desc{ font-size: 14px; color: var(--muted); line-height: 1.45; max-width: 78ch; }
+    .right{ text-align:right; min-width: 200px; }
+    .big{ font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: #5b21b6; }
+    .small{ margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+    .metrics{
+      display:grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; margin-bottom: 14px;
+    }
+    .metric{
+      background: linear-gradient(180deg, rgba(245,243,255,.8), rgba(255,255,255,.92));
+      border: 1px solid rgba(233,231,255,.9);
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+    }
+    .metric .num{ font-size: 20px; font-weight: 900; letter-spacing: -0.03em; margin: 0; }
+    .metric .lab{ font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .metric .hint{ margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    .h2{ margin: 30px 0 16px; text-align:center; font-size: 26px; letter-spacing: -0.03em; }
+    .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .box{
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--border);
+    }
+    .box h3{ margin:0; font-size: 14px; font-weight: 900; }
+    .box ul{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .box li{ margin: 6px 0; }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(233,231,255,.9);
+      margin-top: 12px;
+      margin-bottom: 18px;
+    }
+    thead th{
+      text-align:left;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      padding: 12px;
+      background: rgba(245,243,255,.7);
+    }
+    tbody td{
+      padding: 12px;
+      font-size: 13px;
+      border-top: 1px solid rgba(233,231,255,.75);
+      vertical-align: top;
+    }
+    .t-right{ text-align:right; }
+    .t-strong{ font-weight: 900; }
+    .muted{ color: var(--muted); }
+
+    .cards-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .mini-card{
+      border: 1px solid rgba(233,231,255,.95);
+      background: linear-gradient(180deg, rgba(245,243,255,.65), rgba(255,255,255,.92));
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(15,23,42,.04);
+    }
+    .mini-title{ font-weight: 900; font-size: 14px; letter-spacing: -0.01em; }
+    .mini-desc{ margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .product-card .product-head{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .product-card .product-icon{
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      border: 1px solid rgba(233,231,255,.95);
+      background: rgba(255,255,255,.85);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 24px rgba(15,23,42,.05);
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .product-card .product-icon img{
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      opacity: .95;
+    }
+
+    .blurb{
+      width: min(860px, 100%);
+      margin: -2px auto 14px;
+      text-align:center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .cta{
+      margin: 22px auto 0;
+      width: min(640px, 100%);
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: rgba(245,243,255,.75);
+      border: 1px solid rgba(233,231,255,.9);
+      text-align:center;
+    }
+    .cta h3{ margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+    .cta p{ margin: 8px 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .cta-row{ display:flex; gap: 10px; justify-content:center; flex-wrap:wrap; }
+    .cta-row a{ min-width: 220px; justify-content:center; }
+
+    .payment-note{
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(233,231,255,.9);
+      background: rgba(245,243,255,.65);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .payment-note strong{
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    footer{ margin-top: 26px; padding: 16px 0 36px; color: var(--muted); font-size: 12px; text-align:center; }
+
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .metrics{ grid-template-columns: repeat(2, 1fr); }
+      .grid-2{ grid-template-columns: 1fr; }
+      .cards-grid{ grid-template-columns: 1fr; }
+      h1{ font-size: 32px; }
+    }
+    @media (max-width: 520px){
+      .metrics{ grid-template-columns: 1fr; }
+      .top-actions{ display:none; }
+    }
+
+    @page { margin: 12mm; }
+    @media print{
+      body{ background: #fff !important; }
+      .topbar{ position: static; }
+      .no-print{ display:none !important; }
+      .card{ box-shadow:none !important; }
+    }
+
+    .card, .mini-card, .box, table, .price-card, .cta{
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo" title="Quadrify">
+            <img src="data:image/png;base64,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E+/HuR4BnTxPsnEnhHTibtzeJAAATsLsMJrns4AQ0InGPrFr5IxMAADc59FcAjpZ457YpYcOTtwAAA3UxCXu6Wv6KiAEdBoqneSGAQBA4xwfHyvE0FgCOpmmFAAA1EJDm8R9GRACOn/5PBqmiSduAADc59FsAjqNdHh46MQNANBA3W7XfR6NJaADAABAAQR0sibuefFkFQCggf78888mdnHvB4SATkMNh0MBHQCggdzn0WQCOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAGLxBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAAoAACOgAAABRAQAcAAIACCOgAAABQAAEdAAAACiCgAwAAQAEEdAAAACiAgA4AAAAFENABAACgAAI6AAAAFEBABwAAgAII6AAAAFCAXgAAANTI3t5eJ6CBVNABAACgAAI6AAAAFEBABwAAgAII6AAAAFAAAR0AAAAKIKADAABAAQR0AAAAKICADgAAAAUQ0AEAAKAAAjoAAAAUQEAHAACAAgjoAAAAUAABHQAAAAogoAMAAEABBHQAAAAogIAOAAAABRDQAQAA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" alt="Logo Quadrify" onerror="this.style.display='none';" />
+          </div>
+          <div class="name">
+            <strong>Quadrify</strong>
+            <span>Pesquisa e Inteligência</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <a class="btn btn-primary no-print" href="#" onclick="downloadPDF(); return false;">Baixar PDF</a>
+          <a class="btn" href="#inclui">O que está incluso</a>
+          <a class="btn" href="#resultados">Resultados</a>
+          <a class="btn btn-wa" href="https://wa.me/5512992300818?text=Oi!%20Quero%20falar%20sobre%20a%20proposta%20da%20Quadrify%20e%20alinhar%20os%20próximos%20passos." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero" id="apresentacao">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>
+            <span class="accent">Proposta Comercial</span><br />
+            Quadrify — Estratégia Territorial Direcionada<br />
+          </h1>
+
+          <div class="subline">
+            São Paulo • Deputada Federal: <strong>Flávia da Lancha</strong> • Eleições 2026
+          </div>
+
+          <div class="meta">
+            <span class="pill">Válida até 27 de abril de 2026</span>
+            <span class="pill">Sigilo & confidencialidade</span>
+            
+          </div>
+
+          <p class="small-note">Apresentamos nossa solução de inteligência territorial aplicada ao fortalecimento e expansão da presença política. A Quadrify integra dados eleitorais, socioeconômicos, demográficos, comportamentais e territoriais em alta resolução (nível quarteirão) para transformar informação em decisão e ação no território.</p>
+        </div>
+
+        <div class="price-card" aria-label="Investimento">
+          <div class="label">Investimento total</div>
+          <div class="value">R$ 55.000,00</div>
+          <div class="sub">
+            Valor total do projeto.<br>
+            *Pagamento com parcela condicionada ao êxito eleitoral + parcela postergada + parcelamento sem juros.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="card summary">
+        <div class="summary-head">
+          <div>
+            <div class="kicker">Resumo da Proposta</div>
+            <div class="desc">
+              Inteligência territorial em alta resolução (nível quarteirão), orientando decisões com base em dados e análise aplicada ao campo.
+            </div>
+          </div>
+          <div class="right">
+            <div class="big">R$ 55.000,00</div>
+            <div class="small">Gerado em 30/03/2026</div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <p class="num">50 municípios</p>
+            <div class="lab">Cobertura</div>
+          </div>
+          <div class="metric">
+            <p class="num">Ilimitados</p>
+            <div class="lab">Relatórios</div>
+          </div>
+          <div class="metric">
+            <p class="num">3.000+</p>
+            <div class="lab">Variáveis por quarteirão</div>
+          </div>
+          <div class="metric">
+            <p class="num">3 + 1</p>
+            <div class="lab">Temáticas (3 + 1)</div>
+            <div class="hint">3 temáticas do candidato + 1 temática identificada pela inteligência artificial</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h3>Objetivos</h3>
+            <ul><li>Identificar territórios prioritários para atuação estratégica.</li>
+<li>Orientar comunicação segmentada conforme perfil local e comportamento eleitoral.</li>
+<li>Fortalecer e ampliar base territorial e redes de apoio político.</li>
+<li>Detectar pontos de expansão real de capilaridade política.</li>
+<li>Fornecer um planejamento territorial estruturado para 2026.</li></ul>
+          </div>
+          <div class="box">
+            <h3>Escopo do Serviço</h3>
+            <ul><li>Coleta e integração de dados territoriais, eleitorais e socioeconômicos.</li>
+<li>Segmentação territorial com identificação de clusters de comportamento político.</li>
+<li>Identificação de quarteirões e áreas prioritárias para atuação e presença.</li>
+<li>Mapeamento de influenciadores locais, atores-chave e lideranças comunitárias.</li>
+<li>Mapeamento de municípios potenciais para candidatura e expansão de presença política.</li>
+<li>Definição de diretrizes e mensagens recomendadas para comunicação territorial.</li>
+<li>Indicação de estratégias de articulação e mobilização política.</li></ul>
+          </div>
+        </div>
+
+        <h2 class="h2" id="inclui">O que está incluso</h2>
+        <div class="cards-grid">
+          
+          <div class="mini-card">
+            <div class="mini-title">Relatórios Semanais</div>
+            <div class="mini-desc">Entregas contínuas com diagnóstico acionável e orientação de execução para a equipe.</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">Reunião por Relatório</div>
+            <div class="mini-desc">Conforme o desejo do cliente: alinhamento, dúvidas, leitura do mapa e plano de ação.</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">Atendimento Multicanal</div>
+            <div class="mini-desc">Suporte rápido para dúvidas e demandas (WhatsApp / reuniões / materiais executivos).</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">Regra de Abordagem</div>
+            <div class="mini-desc">Diretrizes claras de presença e narrativa por território e perfil socioeleitoral.</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">Mapeamento de Municípios Potenciais</div>
+            <div class="mini-desc">Identificação de municípios com maior viabilidade para candidatura e expansão territorial, com base em dados e sinais de oportunidade.</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">Administração do Conhecimento</div>
+            <div class="mini-desc">Centraliza aprendizados do território e mantém a campanha operando com consistência.</div>
+          </div>
+        
+        </div>
+
+        <h2 class="h2">Forma de Pagamento</h2>
+        <table aria-label="Forma de Pagamento">
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th class="t-right">Percentual</th>
+              <th class="t-right">Valor</th>
+              <th>Condição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-strong">Parcelado</td>
+              <td class="t-right">75%</td>
+              <td class="t-right">R$ 41.250,00</td>
+              <td class="muted">4 x de <strong>R$ 10.312,50</strong> (sem juros).</td>
+            </tr>
+            <tr>
+              <td class="t-strong">Postergado</td>
+              <td class="t-right">15%</td>
+              <td class="t-right">R$ 8.250,00</td>
+              <td class="muted">Pagamento em agosto/2026 (mediante acordo formal).</td>
+            </tr>
+            <tr>
+              <td class="t-strong">Condicionado ao êxito eleitoral</td>
+              <td class="t-right">10%</td>
+              <td class="t-right">R$ 5.500,00</td>
+              <td class="muted">Pago apenas se o candidato for eleito.</td>
+            </tr>
+            <tr>
+              <td class="t-strong">Total</td>
+              <td class="t-right t-strong">100%</td>
+              <td class="t-right t-strong">R$ 55.000,00</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="payment-note">
+          <strong>*Observação:</strong> Nossos serviços podem ser contratados e pagos via verba de gabinete, conforme o modelo administrativo adotado pelo parlamentar. Já atuamos dessa forma com deputados federais e assembleias legislativas.
+        </div>
+
+        <h2 class="h2">Produtos de Inteligência Quadrify</h2>
+        <div class="blurb">Todos os produtos abaixo estão contemplados dentro do pacote e se complementam dentro de um relatório por cidade — o objetivo é unir oportunidades, influência, volatilidade e voto livre em um diagnóstico único e acionável.</div>
+        <div class="cards-grid">
+          
+          <div class="mini-card product-card">
+            <div class="product-head">
+              <div class="product-icon"></div>
+              <div class="mini-title">Mapa das Oportunidades</div>
+            </div>
+            <div class="mini-desc">Identifica, por quarteirão, onde há maior potencial de crescimento e onde concentrar presença e comunicação.</div>
+          </div>
+        
+
+          <div class="mini-card product-card">
+            <div class="product-head">
+              <div class="product-icon"></div>
+              <div class="mini-title">Radar da Volatilidade</div>
+            </div>
+            <div class="mini-desc">Mostra onde o voto não é ideológico e tende a oscilar — áreas-chave para expansão.</div>
+          </div>
+        
+
+          <div class="mini-card product-card">
+            <div class="product-head">
+              <div class="product-icon"></div>
+              <div class="mini-title">Radar do Voto Livre</div>
+            </div>
+            <div class="mini-desc">Mapeia abstenção, brancos e nulos — territórios de mobilização e conversão.</div>
+          </div>
+        
+
+          <div class="mini-card product-card">
+            <div class="product-head">
+              <div class="product-icon"></div>
+              <div class="mini-title">Sucessão Eleitoral</div>
+            </div>
+            <div class="mini-desc">Aponta territórios disponíveis para sucessão política e parcerias locais viáveis.</div>
+          </div>
+        
+
+          <div class="mini-card product-card">
+            <div class="product-head">
+              <div class="product-icon"></div>
+              <div class="mini-title">Radar de Influência</div>
+            </div>
+            <div class="mini-desc">Mapeia cabos eleitorais, lideranças e influenciadores locais para alianças e mobilização.</div>
+          </div>
+        
+        </div>
+
+        <h2 class="h2" id="resultados">Resultados</h2>
+        <div class="cards-grid">
+          
+          <div class="mini-card">
+            <div class="mini-title">Equipe equivalente a 10 pessoas</div>
+            <div class="mini-desc">Nossa estrutura + base ficam à disposição da campanha para tirar dúvidas e acelerar decisões.</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">–83% de gasto em impulsionamento</div>
+            <div class="mini-desc">Mais assertividade territorial reduz desperdício: falar a coisa certa, no lugar certo, para o público certo.</div>
+          </div>
+        
+
+          <div class="mini-card">
+            <div class="mini-title">Mais conversão por território</div>
+            <div class="mini-desc">Aumenta a chance de conversão ao priorizar áreas e mensagens com maior aderência.</div>
+          </div>
+        
+        </div>
+
+        <div class="cta" id="contato">
+          <h3>Pronto para começar?</h3>
+          <p>
+            Fale com a gente e alinhe o pacote ideal (municípios específicos ou cobertura estadual).
+            Atendimento direto via WhatsApp.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-wa" href="https://wa.me/5512992300818?text=Oi!%20Quero%20falar%20sobre%20a%20proposta%20da%20Quadrify%20e%20alinhar%20os%20próximos%20passos." target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="btn btn-primary" href="#apresentacao">Rever proposta</a>
+          </div>
+        </div>
+
+        <footer>
+          © 2026 Quadrify. quadrify.com.br • @quadrify.com.br • WhatsApp: +5512992300818
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <script>
+    function downloadPDF(){
+      try{
+        const element = document.querySelector(".card.summary");
+        const filename = "proposta_quadrify.pdf";
+
+        const opt = {
+          margin:       0.48,
+          filename:     filename,
+          image:        { type: "jpeg", quality: 0.98 },
+          html2canvas:  {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: false
+          },
+          jsPDF:        { unit: "in", format: "a4", orientation: "portrait" },
+          pagebreak:    { mode: ["avoid-all", "css", "legacy"] }
+        };
+
+        html2pdf().set(opt).from(element).save();
+      } catch(e){
+        console.error(e);
+        alert("Falha ao gerar PDF. Veja o console para detalhes.");
+      }
+    }
+  </script>
+</body>
+</html>
